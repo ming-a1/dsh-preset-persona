@@ -4,4 +4,4 @@
 # $DSH_HOME/dsh-preset-persona/{persona.md,toggles.json}.
 - insert:
     - id: dsh-preset-persona
-      name: '@lls-a1/dsh-preset-persona'
+      name: 'dsh-preset-persona'

@@ -1,5 +1,5 @@
 {
-  "name": "@lls-a1/dsh-preset-persona",
+  "name": "dsh-preset-persona",
   "version": "2.0.5",
   "type": "module",
   "description": "Global customizable persona for DeepSeek Harness with dynamic Agent preset switches",
