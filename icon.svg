@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <!-- Persona silhouette: head and shoulders -->
+  <circle cx="16.2" cy="13.4" r="5.3" fill="#4F7CFF"/>
+  <path d="M6.6 27.6C6.6 23.1 10.9 20 16.2 20C21.5 20 25.8 23.1 25.8 27.6V28.4H6.6V27.6Z" fill="#4F7CFF"/>
+  <!-- Creative sparkle -->
+  <path d="M28.8 6.4L29.8 9.1L32.5 10.1L29.8 11.1L28.8 13.8L27.8 11.1L25.1 10.1L27.8 9.1L28.8 6.4Z" fill="#F6C453"/>
+  <circle cx="24.4" cy="15.8" r="1" fill="#F6C453"/>
+  <circle cx="31.2" cy="16.6" r="0.8" fill="#F6C453" opacity="0.75"/>
+</svg>

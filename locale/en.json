@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Global persona",
+    "description": "In Plugins → Global persona, edit the persona and choose which dynamically listed Agent presets receive it; every preset starts off and changes apply from the next turn. Persona text is template-interpolated."
+  }
+}

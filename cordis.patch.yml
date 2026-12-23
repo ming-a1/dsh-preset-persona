@@ -1,0 +1,7 @@
+# 全局人设 bundle: inserts the live persona Host plugin. It discovers every
+# Agent preset dynamically and injects the editable persona into the presets
+# selected by the plugin page switches. Data defaults to
+# $DSH_HOME/dsh-preset-persona/{persona.md,toggles.json}.
+- insert:
+    - id: dsh-preset-persona
+      name: 'dsh-preset-persona'
