@@ -4,7 +4,7 @@
 
 ## 安装
 
-在 DSH 的「插件」页面添加 npm 包 `dsh-preset-persona`，或使用本地目录安装。需要 DSH `^0.3.0-rc.1`。
+在 DSH 的「插件」页面添加 npm 包 `@lls-a1/dsh-preset-persona`，或使用本地目录安装。需要 DSH `^0.3.0-rc.1`。
 
 ## 功能
 
@@ -38,7 +38,7 @@ Edit the persona in **Plugins → Global persona** and toggle which dynamically 
 
 ## Install
 
-In the DSH Plugins page, add the npm package `dsh-preset-persona` or install it from a local directory. Requires DSH `^0.3.0-rc.1`.
+In the DSH Plugins page, add the npm package `@lls-a1/dsh-preset-persona` or install it from a local directory. Requires DSH `^0.3.0-rc.1`.
 
 ## Features
 

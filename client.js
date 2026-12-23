@@ -3,7 +3,7 @@
  * which dynamically listed Agent presets receive the injected persona.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-preset-persona',
+  id: '@lls-a1/dsh-preset-persona',
   factory(require) {
     const React = require('react')
     const { useCallback, useEffect, useRef, useState } = React
@@ -481,7 +481,7 @@ window.__ModuleLoader__.load({
         const presetT = ctx.locale.bind('settings.agentPreset')
         ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
           name: 'plugins.bundle.config',
-          key: 'dsh-preset-persona',
+          key: '@lls-a1/dsh-preset-persona',
           locale: NS,
           inject: () => ({ presetT }),
         }, PersonaEditor))
