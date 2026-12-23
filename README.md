@@ -9,6 +9,7 @@
 ## 功能
 
 - **编辑人设**：在插件页面的「人设内容」里点击「编辑」，保存后默认写入 `$DSH_HOME/dsh-preset-persona/persona.md`（通常为 `~/.dsh/dsh-preset-persona/persona.md`）。
+- **复制人设**：点击「复制」把人设文本复制到剪贴板。
 - **动态获取 Agent 预设**：Host 端每次请求都通过 `agentPresets` 服务读取当前全部预设，无需在当前 bundle 中写死预设列表。
 - **按预设开关注入（默认关闭）**：每个预设一行开关，打开即注入全局人设，关闭则恢复该预设原本的人设。开关状态保存在 `$DSH_HOME/dsh-preset-persona/toggles.json`（`{ "enabled": [...] }`）。
 - **覆盖范围**：插件在 Agent scope 覆盖 `deployment:persona-prefix`。当预设声明了 `@deepseek-ai/dsh-persona` 行时，开启全局人设也会清空该预设的 `deployment:persona-suffix`，从而完整替换该预设的人设；预设没有 persona 行时只覆盖前缀，保留继承的 suffix。
@@ -43,6 +44,7 @@ In the DSH Plugins page, add the npm package `dsh-preset-persona` or install it 
 ## Features
 
 - **Edit the persona**: open **Persona content**, click **Edit**, and save. The text is stored by default at `$DSH_HOME/dsh-preset-persona/persona.md` (normally `~/.dsh/dsh-preset-persona/persona.md`).
+- **Copy persona**: click **Copy** to put the persona text on the clipboard.
 - **Dynamic preset list**: each Host request reads every preset from the `agentPresets` service; no preset list is hard-coded in the bundle.
 - **Per-preset switches (off by default)**: turning a switch on injects the global persona into that preset; turning it off restores the preset's original persona. States are stored in `$DSH_HOME/dsh-preset-persona/toggles.json` (`{ "enabled": [...] }`).
 - **Override scope**: the plugin overrides `deployment:persona-prefix` in the Agent scope. When a preset declares a `@deepseek-ai/dsh-persona` row, enabling the global persona also clears that preset's `deployment:persona-suffix`, replacing the whole persona. Presets without a persona row keep their inherited suffix.

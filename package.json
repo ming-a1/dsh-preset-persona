@@ -1,6 +1,6 @@
 {
   "name": "dsh-preset-persona",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "type": "module",
   "description": "Global customizable persona for DeepSeek Harness with dynamic Agent preset switches",
   "license": "MIT",

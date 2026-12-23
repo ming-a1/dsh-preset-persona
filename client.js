@@ -36,12 +36,15 @@ window.__ModuleLoader__.load({
       'button.undo': '撤销修改',
       'button.exit': '退出编辑',
       'button.retry': '重试',
+      'button.copy': '复制',
       'status.saved': '当前内容已保存',
       'note.saved': '已保存，下一轮对话将使用新人设。',
       'note.toggled': '已更新注入开关，下一轮对话生效。',
+      'note.copied': '已复制人设内容',
       'error.read': '读取失败：{message}',
       'error.save': '保存失败：{message}',
       'error.toggle': '开关保存失败：{message}',
+      'error.copy': '复制失败：{message}',
       'hint.presets': '预设列表从 DSH 动态获取。开关打开时，该预设的会话会注入上面的人设；关闭时恢复该预设原本的人设。所有预设默认关闭。',
       'hint.noPresets': '未找到可用的 Agent 预设。',
       'badge.default': '默认',
@@ -75,12 +78,15 @@ window.__ModuleLoader__.load({
       'button.undo': 'Discard changes',
       'button.exit': 'Exit editing',
       'button.retry': 'Retry',
+      'button.copy': 'Copy',
       'status.saved': 'Saved',
       'note.saved': 'Saved; the next turn will use the new persona.',
       'note.toggled': 'Injection switches updated; effective on the next turn.',
+      'note.copied': 'Persona copied',
       'error.read': 'Failed to load: {message}',
       'error.save': 'Failed to save: {message}',
       'error.toggle': 'Failed to save switch: {message}',
+      'error.copy': 'Copy failed: {message}',
       'hint.presets': 'Presets are read live from DSH. When a switch is on, sessions of that preset receive the persona above; when off, the preset keeps its original persona. Every preset starts off.',
       'hint.noPresets': 'No Agent presets found.',
       'badge.default': 'Default',
@@ -314,6 +320,22 @@ window.__ModuleLoader__.load({
         }
       }, [text, applyState, t])
 
+      const copyPersona = useCallback(async () => {
+        if (text === '') return
+        try {
+          if (typeof navigator === 'undefined' || navigator.clipboard === undefined
+            || typeof navigator.clipboard.writeText !== 'function') {
+            throw new Error('Clipboard API unavailable')
+          }
+          await navigator.clipboard.writeText(text)
+          setPersonaError('')
+          setPersonaNote(t('note.copied'))
+        } catch (err) {
+          setPersonaNote('')
+          setPersonaError(t('error.copy', { message: String(err && err.message ? err.message : err) }))
+        }
+      }, [text, t])
+
       const togglePreset = useCallback(async (id, nextInjected) => {
         const nextEnabled = presets
           .filter(preset => (preset.id === id ? nextInjected : preset.injected))
@@ -399,6 +421,13 @@ window.__ModuleLoader__.load({
                     disabled: busy || loadFailed,
                     onClick: () => { setEditing(true); setPersonaError(''); setPersonaNote('') },
                   }, t('button.edit')),
+              !editing
+                ? h('button', {
+                    type: 'button', style: styles.secondary,
+                    disabled: busy || loadFailed || text.length === 0,
+                    onClick: () => { void copyPersona() },
+                  }, t('button.copy'))
+                : null,
               editing
                 ? h('button', {
                     type: 'button', style: styles.secondary,
